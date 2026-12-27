@@ -314,30 +314,39 @@ document.addEventListener('DOMContentLoaded', function () {
     const choiceYes = document.getElementById('choice-yes');
     const choiceNo = document.getElementById('choice-no');
     const toScene5Btn = document.getElementById('to-scene-5');
+    const romanticToast = document.getElementById('romantic-toast');
 
     let choiceLocked = false;
+    let toastTimer = null;
 
     function resetScene4State() {
         choiceLocked = false;
         choiceYes?.classList.remove('crossed');
         choiceNo?.classList.remove('crossed');
         toScene5Btn?.classList.remove('show');
+        romanticToast?.classList.remove('show');
+        clearTimeout(toastTimer);
     }
 
     function triggerStrikeYes() {
-        if (choiceLocked || !choiceYes) return;
-        choiceLocked = true;
+        if (choiceLocked || !romanticToast) return;
 
-        choiceYes.classList.add('crossed');
+        romanticToast.classList.remove('show');
+        void romanticToast.offsetWidth;
+        romanticToast.classList.add('show');
 
-        setTimeout(() => {
-            goToScene('scene-its-okay');
-        }, 900);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            romanticToast.classList.remove('show');
+        }, 2600);
     }
 
     function triggerStrikeNo() {
         if (choiceLocked || !choiceNo) return;
         choiceLocked = true;
+
+        romanticToast?.classList.remove('show');
+        clearTimeout(toastTimer);
 
         choiceNo.classList.add('crossed');
 
@@ -398,18 +407,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // ==========================================
     const bouquetNote = document.getElementById('bouquet-note');
     const letterModal = document.getElementById('letter-modal');
-    const todayDateEl = document.getElementById('today-date');
-    const replyBtn = document.getElementById('reply-btn');
-
-    if (todayDateEl) {
-        const now = new Date();
-        todayDateEl.textContent = now.toLocaleDateString('id-ID', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
-        });
-    }
 
     bouquetNote?.addEventListener('click', (event) => {
         event.preventDefault();
@@ -421,11 +418,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (event.target === letterModal) {
             letterModal.classList.add('hidden');
         }
-    });
-
-    replyBtn?.addEventListener('click', () => {
-        const message = encodeURIComponent("You really know how to make me smile. After reading your note, the answer is definitely yes!");
-        window.open(`https://t.me/informativka?text=${message}`, '_blank');
     });
 
 });
